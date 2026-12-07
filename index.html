@@ -4,6 +4,13 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>Treino</title>
+<link rel="manifest" href="manifest.json">
+<meta name="theme-color" content="#0f5c5a">
+<link rel="icon" type="image/png" href="icon-192.png">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Treino">
 <style>
 :root{--bg:#eef1ee;--card:#fff;--ink:#1b2a29;--mut:#5e7072;--line:#d3dbd7;--ac:#0f5c5a;--onac:#fff;--ok:#f2c94c;--bad:#b3392f;color-scheme:light dark}
 @media(prefers-color-scheme:dark){:root{--bg:#111918;--card:#1a2423;--ink:#e8eeec;--mut:#8fa3a1;--line:#2c3a38;--ac:#5fc4bd;--onac:#0c1b1a;--bad:#ef8a80}}
@@ -336,6 +343,7 @@ document.addEventListener('click',ev=>{
   save();render();
 });
 render();tick();
+if('serviceWorker' in navigator)addEventListener('load',()=>navigator.serviceWorker.register('sw.js').catch(()=>{}));
 /* ===== Avaliação física ===== */
 const KA='avaliacoes-v1';
 const PER=[['torax','Tórax'],['abdomen','Abdômen'],['cintura','Cintura'],['quadril','Quadril'],['bracoE','Braço esquerdo'],['bracoD','Braço direito'],['coxaE','Coxa esquerda'],['coxaD','Coxa direita'],['pernaE','Perna esquerda'],['pernaD','Perna direita']];
